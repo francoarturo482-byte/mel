@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caporalita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Marcellus&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-deep:#241030;
+    --purple-royal:#4b2361;
+    --wine:#7a1d3f;
+    --gold:#d9a441;
+    --gold-light:#f3d98b;
+    --cream:#f6ecd9;
+    --black:#0d0710;
+  }
+
+  .hero-photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  z-index:0;
+}
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    width:100%;
+    height:100%;
+    background:var(--black);
+    font-family:'Poppins',sans-serif;
+    color:var(--cream);
+    overflow:hidden;
+  }
+
+  #app{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;}
+
+  .page{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:1;
+    transition:opacity .9s ease;
+  }
+  .page.hidden-page{
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .hero{
+    position:relative;
+    width:100%;
+    height:100%;
+    background-size:cover;
+    background-position:center 20%;
+  }
+
+  .photo-frame{
+  width:min(70vw, 260px);
+  aspect-ratio:3/4;
+  border-radius:14px;
+  overflow:hidden;
+  border:2px solid var(--gold);
+  box-shadow:0 10px 40px rgba(0,0,0,.6), 0 0 0 6px rgba(217,164,65,.12);
+  margin-bottom:28px;
+}
+
+.framed-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 25%; /* ajusta este % si la cara queda muy arriba o abajo */
+  display:block;
+}
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(180deg, rgba(13,7,16,.55) 0%, rgba(36,16,48,.25) 30%, rgba(13,7,16,.35) 55%, rgba(13,7,16,.92) 100%),
+      radial-gradient(120% 90% at 50% 0%, transparent 40%, rgba(13,7,16,.55) 100%);
+    z-index:1;
+  }
+
+  .sequins{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+  }
+  .sequin{
+    position:absolute;
+    bottom:-5%;
+    width:6px;
+    height:6px;
+    background:var(--gold-light);
+    border-radius:50%;
+    opacity:.75;
+    box-shadow:0 0 6px 1px var(--gold);
+    animation:float-up linear infinite;
+  }
+  @keyframes float-up{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.85; }
+    90%{ opacity:.6; }
+    100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0; }
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    text-align:center;
+    padding:6vh 6vw 5vh;
+  }
+
+  .eyebrow{
+    font-family:'Poppins',sans-serif;
+    font-size:11px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:14px;
+    opacity:.9;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"✦";
+    color:var(--gold);
+    margin:0 10px;
+    font-size:9px;
+    vertical-align:middle;
+  }
+
+  .tribute{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-style:italic;
+    font-size:clamp(26px, 5.4vw, 46px);
+    line-height:1.28;
+    max-width:680px;
+    color:var(--cream);
+    text-shadow:0 4px 22px rgba(0,0,0,.55);
+  }
+  .tribute em{
+    display:block;
+    font-style:italic;
+    color:var(--gold-light);
+    font-size:1.02em;
+    margin-top:2px;
+  }
+
+  .enter-wrap{
+    margin-top:5vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+
+  .sombrero-btn{
+    appearance:none;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    position:relative;
+    width:104px;
+    height:104px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    transition:transform .35s ease;
+  }
+  .sombrero-btn:hover{ transform:scale(1.06); }
+  .sombrero-btn:active{ transform:scale(.96); }
+
+  .sombrero-ring{
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    border:1px solid rgba(217,164,65,.55);
+    animation:pulse-ring 2.6s ease-out infinite;
+  }
+  @keyframes pulse-ring{
+    0%{ transform:scale(.9); opacity:.9; }
+    70%{ transform:scale(1.35); opacity:0; }
+    100%{ opacity:0; }
+  }
+
+  .sombrero-btn img{
+    width:78px;
+    height:auto;
+    filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));
+    border-radius:50%;
+  }
+
+  .btn-label{
+    font-family:'Poppins',sans-serif;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    opacity:.85;
+  }
+
+  .gallery-page{
+    background:
+      radial-gradient(120% 80% at 50% -10%, var(--purple-royal) 0%, transparent 55%),
+      linear-gradient(180deg, var(--purple-deep) 0%, var(--black) 100%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:5vh 4vw 4vh;
+  }
+
+  .back-btn{
+    position:absolute;
+    top:22px;
+    left:22px;
+    z-index:5;
+    background:rgba(246,236,217,.08);
+    border:1px solid rgba(217,164,65,.4);
+    color:var(--gold-light);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background .3s;
+  }
+  .back-btn:hover{ background:rgba(217,164,65,.2); }
+
+  .sound-btn{
+    position:absolute;
+    top:22px;
+    right:22px;
+    z-index:5;
+    background:rgba(246,236,217,.08);
+    border:1px solid rgba(217,164,65,.4);
+    color:var(--gold-light);
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .gallery-title{
+    font-family:'Marcellus', serif;
+    font-size:clamp(20px,3.4vw,30px);
+    letter-spacing:2px;
+    color:var(--gold-light);
+    text-align:center;
+    margin-bottom:4px;
+    margin-top:8px;
+  }
+  .gallery-sub{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    color:rgba(246,236,217,.65);
+    margin-bottom:28px;
+  }
+
+  .carousel{
+    position:relative;
+    width:min(88vw, 380px);
+    height:min(62vh, 560px);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 20px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(217,164,65,.25);
+  }
+
+  .track{
+    display:flex;
+    width:100%;
+    height:100%;
+    transition:transform .55s cubic-bezier(.65,0,.35,1);
+  }
+  .slide{
+    min-width:100%;
+    height:100%;
+    position:relative;
+  }
+  .slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg, rgba(13,7,16,.6) 0%, transparent 35%);
+  }
+
+  .arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(13,7,16,.45);
+    border:1px solid rgba(217,164,65,.5);
+    color:var(--gold-light);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    z-index:4;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(2px);
+  }
+  .arrow.prev{ left:10px; }
+  .arrow.next{ right:10px; }
+
+  .dots{
+    display:flex;
+    gap:8px;
+    margin-top:20px;
+  }
+  .dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:rgba(246,236,217,.3);
+    cursor:pointer;
+    transition:background .3s, transform .3s;
+  }
+  .dot.active{
+    background:var(--gold);
+    transform:scale(1.25);
+  }
+
+  @media (max-width:420px){
+    .tribute{ font-size:clamp(22px,6.4vw,30px); }
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+<section class="page hero" id="page1">
+  <div class="sequins" id="sequins"></div>
+  <div class="hero-content">
+    <div class="photo-frame">
+      <img src="mel.jpg" alt="Mel" class="framed-photo">
+    </div>
+    <div class="eyebrow">Caporales · Santos</div>
+    <p class="tribute">A ti Caporalita,<em>sigue cumpliendo tus sueños.</em></p>
+    <div class="enter-wrap">
+      <button class="sombrero-btn" id="enterBtn" aria-label="Entrar">
+        <span class="sombrero-ring"></span>
+        <img src="sombrero.png" alt="Sombrero">
+      </button>
+      <span class="btn-label">Toca para continuar</span>
+    </div>
+  </div>
+</section>
+
+  <section class="page gallery-page hidden-page" id="page2">
+    <button class="back-btn" id="backBtn">‹</button>
+    <button class="sound-btn" id="soundBtn">♪</button>
+
+    <h2 class="gallery-title">Tu esencia, en cada foto</h2>
+    <p class="gallery-sub">Sigue brillando como siempre</p>
+
+    <div class="carousel">
+      <div class="track" id="track">
+        <div class="slide"><img src="mel2.jpg" alt=""></div>
+        <div class="slide"><img src="mel3.jpg" alt=""></div>
+        <div class="slide"><img src="mel4.jpg" alt=""></div>
+        <div class="slide"><img src="mel5.jpg" alt=""></div>
+        <div class="slide"><img src="mel6.jpg" alt=""></div>
+        <div class="slide"><img src="mel7.jpg" alt=""></div>
+        <div class="slide"><img src="mel8.jpg" alt=""></div>
+      </div>
+      <button class="arrow prev" id="prevBtn">‹</button>
+      <button class="arrow next" id="nextBtn">›</button>
+    </div>
+
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+
+</div>
+
+<script>
+  const sequinLayer = document.getElementById('sequins');
+  const N = 22;
+  for(let i=0;i<N;i++){
+    const s = document.createElement('span');
+    s.className = 'sequin';
+    s.style.left = Math.random()*100 + '%';
+    s.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    s.style.animationDuration = (7 + Math.random()*8) + 's';
+    s.style.animationDelay = (Math.random()*10) + 's';
+    s.style.width = s.style.height = (4 + Math.random()*4) + 'px';
+    sequinLayer.appendChild(s);
+  }
+
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const enterBtn = document.getElementById('enterBtn');
+  const backBtn = document.getElementById('backBtn');
+  const bgm = document.getElementById('bgm');
+  const soundBtn = document.getElementById('soundBtn');
+
+  enterBtn.addEventListener('click', () => {
+    bgm.volume = 0.85;
+    bgm.play().catch(()=>{ /* el usuario debe interactuar; ya lo hizo con el click */ });
+    page1.classList.add('hidden-page');
+    page2.classList.remove('hidden-page');
+  });
+
+  backBtn.addEventListener('click', () => {
+    page2.classList.add('hidden-page');
+    page1.classList.remove('hidden-page');
+  });
+
+  soundBtn.addEventListener('click', () => {
+    if(bgm.paused){
+      bgm.play();
+      soundBtn.textContent = '♪';
+    } else {
+      bgm.pause();
+      soundBtn.textContent = '⛒';
+      soundBtn.textContent = '✕';
+    }
+  });
+
+  const track = document.getElementById('track');
+  const slides = Array.from(track.children);
+  const dotsWrap = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let index = 0;
+  let autoTimer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('span');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function render(){
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d,i) => d.classList.toggle('active', i===index));
+  }
+
+  function goTo(i){
+    index = (i + slides.length) % slides.length;
+    render();
+    resetAuto();
+  }
+
+  function next(){ goTo(index+1); }
+  function prev(){ goTo(index-1); }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+
+  function resetAuto(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(next, 4500);
+  }
+  resetAuto();
+
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if(dx > 40) prev();
+    else if(dx < -40) next();
+  });
+</script>
+
+</body>
+</html>
